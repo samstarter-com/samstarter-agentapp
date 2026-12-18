@@ -39,7 +39,17 @@ namespace SWI.SoftStock.Client.WindowsService
 
         private static RestRepositoryOptions GetOption()
         {
-            var option = new RestRepositoryOptions { BaseAddress = ConfigurationManager.AppSettings["BaseAddress"], ApiVersion = ConfigurationManager.AppSettings["ApiVersion"] };
+            var baseAddress = Environment.GetEnvironmentVariable("SAMSTARTER_AGENT_API_BASE_ADDRESS");
+            if (string.IsNullOrWhiteSpace(baseAddress))
+            {
+                baseAddress = ConfigurationManager.AppSettings["BaseAddress"];
+            }
+
+            var option = new RestRepositoryOptions
+            {
+                BaseAddress = baseAddress.TrimEnd('/'),
+                ApiVersion = ConfigurationManager.AppSettings["ApiVersion"]
+            };
             return option;
         }
 

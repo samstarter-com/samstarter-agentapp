@@ -3,7 +3,7 @@
   <?define Manufacturer = "SWI" ?>
   <?define ProductName = "SamStarter" ?>
   <?define Title = "SamStarter" ?>
-  <?define ServiceAddress = "https://samstarter.com/agent/api/companies/check" ?>
+  <?define ServiceAddress = "$(env.SAMSTARTER_AGENT_INSTALLER_CHECK_URL)" ?>
 
   <!--Windows Installer only uses the first 3 parts of the version in upgrade scenarios-->
   <?define Version = "1.0.5.0" ?>
